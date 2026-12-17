@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EVENTIQ — Discover. Match. Book.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">EVENT<span>IQ</span><i>.</i></a>
+  <nav>
+    <a href="#discover">Discover</a>
+    <a href="#categories">Categories</a>
+    <a href="#bookings">My bookings</a>
+  </nav>
+  <button class="outline-btn" id="surpriseBtn">✦ Surprise me</button>
+</header>
+
+<main class="page">
+  <section class="welcome">
+    <div class="welcome-copy">
+      <div class="overline">YOUR CITY. YOUR MOMENTS. YOUR EXPERIENCE.</div>
+      <h1>Make room for<br><em>something exciting.</em></h1>
+      <p>Find experiences worth stepping out for. Discover events, meet your people and make every moment count.</p>
+      <a class="main-btn" href="#discover">Explore experiences <span>↗</span></a>
+    </div>
+    <div class="welcome-photo">
+      <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1100&q=85" alt="Live event experience">
+      <div class="photo-note"><span>✦</span><div><b>Something memorable awaits</b><small>Your next story starts here.</small></div></div>
+    </div>
+  </section>
+
+  <section class="search-panel" id="discover">
+    <div class="search-intro">
+      <span class="overline">FIND YOUR NEXT EXPERIENCE</span>
+      <h2>What's happening?</h2>
+    </div>
+    <input id="searchInput" type="search" placeholder="Search events, interests or venues">
+    <select id="locationFilter">
+      <option value="All">All locations</option>
+      <option value="Indiranagar">Indiranagar</option>
+      <option value="Koramangala">Koramangala</option>
+      <option value="Whitefield">Whitefield</option>
+      <option value="Jayanagar">Jayanagar</option>
+      <option value="MG Road">MG Road</option>
+    </select>
+    <button class="search-btn" id="searchBtn">Search ↗</button>
+  </section>
+
+  <section class="category-row" id="categories">
+    <button class="category active" data-category="All"><span>✧</span> All events</button>
+    <button class="category" data-category="Music"><span>♫</span> Music</button>
+    <button class="category" data-category="Art"><span>✿</span> Art & culture</button>
+    <button class="category" data-category="Technology"><span>⌘</span> Technology</button>
+    <button class="category" data-category="Food"><span>♨</span> Food</button>
+    <button class="category" data-category="Lifestyle"><span>☘</span> Lifestyle</button>
+    <button class="category" data-category="Learning"><span>✎</span> Learning</button>
+  </section>
+
+  <section class="events-section">
+    <div class="section-top">
+      <div>
+        <span class="overline">CURATED FOR YOU</span>
+        <h2>Explore experiences</h2>
+        <p>Find something you'll love doing next.</p>
+      </div>
+      <span class="count" id="resultCount">06 experiences</span>
+    </div>
+    <div class="event-grid" id="eventGrid"></div>
+    <p class="empty" id="emptyMessage" hidden>No matching events. Try another search.</p>
+  </section>
+
+  <section class="discovery-tools">
+    <div class="vibe-card">
+      <div class="tool-icon">✳</div>
+      <span class="overline">A LITTLE BIT OF YOU</span>
+      <h2>Find your vibe.</h2>
+      <p>What's your mood today? Let us find an experience that feels just right.</p>
+      <div class="mood-list">
+        <button data-mood="Creative">🎨 Creative</button>
+        <button data-mood="Social">🥂 Social</button>
+        <button data-mood="Learning">💡 Curious</button>
+        <button data-mood="Relaxing">🌿 Relaxed</button>
+      </div>
+      <div id="vibeResult" class="vibe-result">Choose a mood to discover your match.</div>
+    </div>
+    <div class="nearby-card">
+      <span class="overline">DISCOVER MORE</span>
+      <h2>Good things are<br>closer than you think.</h2>
+      <p>Explore local experiences, find new interests and make plans worth looking forward to.</p>
+      <button class="dark-btn" id="nearbyBtn">Explore local events ↗</button>
+      <div class="nearby-decoration">EVENTIQ.</div>
+    </div>
+  </section>
+
+  <section class="booking-section" id="bookings">
+    <div class="section-top">
+      <div>
+        <span class="overline">YOUR EXPERIENCES</span>
+        <h2>My bookings</h2>
+        <p>Your upcoming plans, all in one place.</p>
+      </div>
+      <span class="count" id="bookingCount">0 bookings</span>
+    </div>
+    <div id="bookingList" class="booking-list"></div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#">EVENT<span>IQ</span><i>.</i></a>
+  <p>Discover. Match. Book. Make every moment count.</p>
+  <small>© 2026 EVENTIQ</small>
+</footer>
+
+<div class="overlay" id="eventModal">
+  <div class="modal">
+    <button class="close" data-close="eventModal">×</button>
+    <div id="eventDetails"></div>
+  </div>
+</div>
+
+<div class="overlay" id="seatModal">
+  <div class="modal seat-modal">
+    <button class="close" data-close="seatModal">×</button>
+    <span class="overline">YOUR EXPERIENCE, YOUR SEAT</span>
+    <h2>Select your seats</h2>
+    <p id="seatEventName" class="muted"></p>
+    <div class="stage">STAGE / SCREEN</div>
+    <div id="seatGrid" class="seat-grid"></div>
+    <div class="seat-key"><span>□ Available</span><span>■ Selected</span><span>▧ Booked</span></div>
+    <div class="bill">
+      <div><span>Selected seats</span><b id="seatCount">0</b></div>
+      <div><span>Subtotal</span><b id="subtotal">₹0</b></div>
+      <div class="promo"><input id="promoInput" placeholder="Promo code (IQ10)"><button id="applyPromo">Apply</button></div>
+      <small id="promoMessage"></small>
+      <div><span>Discount</span><b id="discount">₹0</b></div>
+      <div class="grand-total"><span>Total</span><b id="total">₹0</b></div>
+    </div>
+    <button class="main-btn wide" id="confirmBooking">Confirm booking →</button>
+  </div>
+</div>
+
+<div class="overlay" id="successModal">
+  <div class="modal success-modal">
+    <button class="close" data-close="successModal">×</button>
+    <div class="success-mark">✓</div>
+    <span class="overline">BOOKING CONFIRMED</span>
+    <h2>Your next memory awaits!</h2>
+    <p class="muted">Your booking details are ready.</p>
+    <div id="successDetails" class="ticket"></div>
+    <button class="main-btn wide" id="doneBtn">Go to my bookings →</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
